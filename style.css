@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0f172a, #1e1b4b);
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+.stage {
+  width: 800px;
+  max-width: 95vw;
+  height: 600px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* --- bolo --- */
+.cake {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 800px;
+}
+
+.layer {
+  width: 360px;
+  height: 80px;
+  border-radius: 20px;
+  margin: 6px 0;
+  opacity: 0;
+  transform: translateY(-200px) rotateX(40deg) scale(0.9);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.layer1 {
+  background: linear-gradient(180deg, #ffb3b3, #ff8080);
+}
+
+.layer2 {
+  background: linear-gradient(180deg, #fff1b8, #ffe58a);
+}
+
+.layer3 {
+  background: linear-gradient(180deg, #a7f3d0, #6ee7b7);
+}
+
+@keyframes dropLayer {
+  0% {
+    opacity: 0;
+    transform: translateY(-200px) rotateX(40deg) scale(0.9);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(10px) rotateX(0deg) scale(1.03);
+  }
+  100% {
+    transform: translateY(0) rotateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- velas --- */
+.candles {
+  display: flex;
+  gap: 20px;
+  position: absolute;
+  bottom: 250px; /* posição fixa no topo do bolo */
+  opacity: 0;
+  transform: translateY(-100px);
+  transition: all 0.8s ease-out;
+  z-index: 5;
+}
+
+.candle {
+  width: 12px;
+  height: 50px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fff, #ffd6d6);
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.flame {
+  width: 14px;
+  height: 20px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 40% 30%, #fff8b3 0%, #ffb248 40%, #ff6b6b 70%);
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  box-shadow: 0 0 12px 4px rgba(255, 180, 80, 0.6);
+}
+
+@keyframes flameUp {
+  0% {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+  }
+  80% {
+    transform: translateX(-50%) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    transform: translateX(-50%) scaleY(1);
+  }
+  50% {
+    transform: translateX(-50%) scaleY(0.9);
+  }
+}
+
+/* --- mensagem --- */
+.message {
+  position: absolute;
+  bottom: 80px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+  z-index: 10;
+}
+
+.message h2 {
+  font-size: 42px;
+  margin-bottom: 6px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.message p {
+  font-size: 22px;
+  color: #f8fafc;
+  opacity: 0.9;
+}
+
+@keyframes showMsg {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- confetes --- */
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  overflow: hidden;
+}
+
+.confetti span {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confettiFall 2.5s cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(-100px) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(600px) rotate(540deg);
+  }
+}
